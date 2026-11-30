@@ -23,7 +23,7 @@
 | II. Security & Data Protection | ✅ | Секрети в GitHub Secrets; приватні обкладинки `no-store` |
 | III. Idempotency & Concurrency | ✅ | D1-міграції ідемпотентні; RSVP через умовний INSERT |
 | IV. Server-Side Validation & TZ | ✅ | Валідація не змінювалась |
-| V. Test-First | ✅ | CI виконує 32 тести перед деплоєм |
+| V. Test-First | ✅ | CI виконує 48 тестів перед деплоєм |
 | VI. Operational Excellence | ✅ | CI, deploy, Dependabot, perf-check |
 
 Violations: none.
@@ -34,18 +34,18 @@ Violations: none.
 .github/
 ├── workflows/
 │   ├── ci.yml              # tests + typecheck + build
-│   └── deploy.yml          # migrations + wrangler deploy on main
+│   └── deploy.yml          # migrations + wrangler deploy після зеленого CI
 ├── dependabot.yml          # npm + github-actions, weekly
 └── pull_request_template.md
 scripts/
 └── perf-check.sh           # перевірка порогів продуктивності
 migrations/
-└── 0001_init.sql
+└── 0001_init.sql … 0003_cover_version.sql
 wrangler.jsonc
 src/lib/
 ├── db.ts                   # async D1 façade + Node fallback
 ├── events.ts               # фіксована схема, getCover(), ETag
-├── images.ts               # magic bytes, original bytes, 1.5 МБ
+├── images.ts               # magic bytes, оригінальні байти, 1.5 МБ
 └── cf-env.ts               # Workers bindings -> runtime env
 src/pages/events/[id]/cover.ts  # Cache API + ETag + private no-store
 ```

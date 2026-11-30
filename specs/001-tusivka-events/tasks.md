@@ -17,10 +17,10 @@ description: "Task list for Тусовка events service implementation"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Проєктний/node配置, залежності
+**Purpose**: проєктна конфігурація, залежності
 
 - [X] T001 [ historic ] Встановити залежності `zod`, `tsx`, `@astrojs/cloudflare`, `wrangler`; `better-sqlite3` лишився лише для Node-тестів
-- [X] T002 [P] Додати `test` script у `package.json` (`node --import tsx --test tests/*.test.ts`) і `.env.example` з `DATABASE_PATH`, `SESSION_SECRET`
+- [X] T002 [P] Додати `test` script у `package.json` (`node --import ./tests/setup-env.mjs --import tsx --test tests/*.test.ts`) і `.env.example` з `DATABASE_PATH`, `SESSION_SECRET`
 - [X] T003 [P] Створити `src/lib/env.ts` (конфіг із process.env з дефолтами)
 
 ---
@@ -141,5 +141,5 @@ description: "Task list for Тусовка events service implementation"
 
 ## Self-audit evidence (T035)
 
-- `tests/self-audit.mjs` — живий HTTP-аудит із двома користувачами на зібраному сервері (`node ./dist/server/entry.mjs`, PORT=4399, окрема БД `data/audit.db`): 10/10 PASS (реєстрація, вхід, створення події з PNG (оригінальні байти), чужий 403 на редагування/видалення, профіль автора, відхилення чужого Origin, дружній 404).
+- `tests/self-audit.mjs` — read-only HTTP-аудит проти `BASE_URL` (за замовчуванням продовий Workers URL), без прямого доступу до БД: 10/10 PASS (публічні сторінки, редиректи аноніма, Origin, дружній 404, 403 для модерації).
 - Під час аудиту знайдено й виправлено: `.env.example` був відсутній, README лишався дефолтним шаблоном Astro.

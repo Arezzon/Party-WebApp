@@ -4,7 +4,6 @@ Version change: 1.0.0 → 1.1.0
 Modified principles: added VI. Operational Excellence; updated stack/cover requirements
 Added sections: Deployment, CI/CD and performance quality gates
 Removed sections: none
-Removed sections: none
 Follow-up TODOs: none
 -->
 
