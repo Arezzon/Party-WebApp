@@ -1,19 +1,20 @@
 # «Тусовка» — план реалізації
 
-Стек: **Astro 7 (SSR, @astrojs/node standalone) + React 19 + Tailwind 4 + shadcn/ui + React Bits (MCP registry)**.
-Проєкт: `/data/workspace/tusivka-app`. Node проєкту: 22.23.4 (Astro 7 вимагає ≥22.23.4).
+Стек: **Astro 7 (SSR на Cloudflare Workers через `@astrojs/cloudflare`) + React 19 + Tailwind 4 + shadcn/ui + React Bits (MCP registry)**.
+
+Проєкт: `/data/workspace/tusivka-app`. Node проєкту: ≥22.23.4 (Astro 7 вимагає ≥22.23.4).
 
 ## Що вже зроблено (інфраструктура)
-- [x] Astro 7.4.13, SSR-адаптер `@astrojs/node` (режим standalone)
+- [x] Astro 7, SSR-адаптер `@astrojs/cloudflare` + `wrangler`, D1-біндинг `DB`
 - [x] React 19 + `@astrojs/react`, TypeScript strict, аліас `@/*`
 - [x] Tailwind 4 + shadcn/ui (`components.json`, preset nova, `@/` аліас)
 - [x] MCP `shadcn` підключено до Hermes (7 інструментів, registry `@reactbits` додано: `https://reactbits.dev/r/{name}.json`)
 - [x] Тестовий компонент React Bits `AnimatedContent-TS-TW` встановлено — `npm i` з reg 200, `astro check` 0 errors, `astro build` успішний
-- [x] Пам'ять/диск перевірено: ~5.7 GB доступно RAM, 7 GB на диску
+- [x] Пам'ять/диск перевірено: `/` 33%, `/data` 71% (5.8 ГБ вільно), health-check silent.
 
 ## Архітектура (по ТЗ)
-- **DB**: SQLite (better-sqlite3), WAL. Сесії — Astro filesystem sessions або БД. Обкладинки — BLOB у SQLite (як у еталоні: перекодування у WebP, `nosniff`, без файлів на диску).
-- **Auth**:Better Auth або власний scrypt salt:hash + cookie (HttpOnly, SameSite=Lax, Secure у проді). Обов'язково: перевірка Origin (CSRF), rate-limit логіну (429 після 10 спроб), інвалідація сесії при виході.
+- **DB**: D1 (SQLite-сумісний), WAL-еквівалентна модель через Workers. Сесії та rate-limit — у D1. Обкладинки — BLOB у D1 (оригінальні байти PNG/JPEG/WebP, ≤1.5 МБ, без перекодування, `nosniff`, без файлів на диску).
+- **Auth**: власний scrypt `salt:hash` із runtime-aware KDF, HttpOnly/SameSite=Lax/Secure cookie, перевірка Origin (CSRF), rate-limit логіну (429 після 10 спроб), інвалідація сесії при виході.
 - **HTML-екранування** коментарів, UUID id подій, 32-байтові invite-токени.
 - **Часи**: зберігати UTC, показувати Kyiv (`Europe/Kyiv`), підставляти у форми редагування коректно (зима/літо).
 
@@ -36,14 +37,14 @@
 
 ## Додатково з еталону (що вже працює — зберегти)
 - Валідація: places 0/-1/1.5/7abc/1e20, порожня назва, минула дата відхиляються; зменшення places нижче кількості записаних — 400.
-- 413 на файл >~几十 MB; streaming upload обривається без OOM; перекодування у WebP; HTML/EXE/SVG зі скриптом — 400.
+- 413 на файл >1.5 МБ; HTML/EXE/SVG зі скриптом — 400; оригінальні байти без перекодування.
 - Гонка за останнє місце: рівно 1 запис (303), 19×400; ідемпотентні «Іду»/«Скасувати».
-- Порожні стани, `overflow-wrap` для довгих назв, 6 медіазапитів,无 зовнішніх скриптів/шрифтів (шрифт Geist — локальний `@fontsource-variable/geist`).
+- Порожні стани, `overflow-wrap` для довгих назв, 6 медіазапитів, без зовнішніх скриптів/шрифтів (шрифт Geist — локальний `@fontsource-variable/geist`).
 
 ## Бонуси (+13)
-- [ ] Автотести однією командою (`npm test`): приватні події/обкладинки, invite, author-only дії, перевірка Origin, ідемпотентність, гонка SQLite за місце, валідація зображень.
-- [ ] Дизайн і UX: Linear-style dark tokens (popular-web-designs), React Bits для анімацій/текстур, зрозумілі стани й повідомлення, адаптивність.
-- [ ] Деплой (наприклад, Netlify/Node-хост) + README з інструкцією запуску й ENV.
+- [x] Автотести однією командою (`npm test`): 48/48, приватні події/обкладинки, invite, author-only дії, перевірка Origin, ідемпотентність, гонка за місце, валідація зображень.
+- [x] Дизайн і UX: Linear-style dark tokens (popular-web-designs), React Bits для анімацій/текстур, зрозумілі стани й повідомлення, адаптивність.
+- [x] Деплой на Cloudflare Workers Free + D1 через GitHub Actions + README з інструкцією запуску й ENV.
 
 ## Порядок роботи
 1. DB-схема + auth + middleware (Origin/CSRF/rate-limit/сесії).

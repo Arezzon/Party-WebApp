@@ -2,15 +2,15 @@
 
 ## CI workflow
 
-- **Triggers**: `push` to `main` and `refactor/cloudflare-workers-d1`; `pull_request` to `main`.
+- **Triggers**: `push` і `pull_request` до `main`; застарілий branch trigger прибрано.
 - **Steps**: `npm ci` → `npm test` → `npx astro check` → `npm run build`.
 - **Result**: усі кроки мають завершитися успішно; інакше PR не мержиться.
 
 ## Deploy workflow
 
-- **Triggers**: `push` to `main`, `workflow_dispatch`.
-- **Required secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-- **Steps**: `npm ci` → `npm run build` → `wrangler d1 migrations apply tusivka --remote` → `wrangler deploy --name tusivka`.
+- **Triggers**: `workflow_run` успішного CI на `main`, `workflow_dispatch`. Деплой не стартує, поки CI не зелений.
+- **Required secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; перед міграціями перевіряється наявність `SESSION_SECRET` на Worker.
+- **Steps**: `npm ci` → `npm run build` → перевірка секрета → `wrangler d1 migrations apply tusivka --remote` → `wrangler deploy --name tusivka`.
 - **Concurrency**: `deploy-production`, `cancel-in-progress: false`.
 
 ## CodeQL workflow

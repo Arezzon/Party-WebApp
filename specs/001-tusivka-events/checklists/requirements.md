@@ -31,5 +31,4 @@
 
 ## Notes
 
-- All items pass. Spec is ready for `/speckit-plan`.
-- Two typos from fast drafting ('结果', '息肉', 'garantувати', 'anos', 'cefaces' in constitution) are cosmetically non-blocking but should be cleaned in a later polish pass; they do not affect testability.
+- Усі пункти пройдено; специфікація готова до реалізації.

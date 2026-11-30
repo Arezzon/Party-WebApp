@@ -28,7 +28,7 @@
 | II. Security & Data Protection | ✅ | FR-001/002/009/018/019 + Research R2/R3; сторінки політики/правил у плані |
 | III. Idempotency & Concurrency | ✅ | FR-007/012; унікальні індекси + IdempotencyKey у data-model |
 | IV. Server-Side Validation & TZ | ✅ | FR-014/015; валідатор і Europe/Kyiv у data-model/contracts |
-| V. Test-First | ✅ | FR тести в tasks (Phase 2+,每组 story має test task) |
+| V. Test-First | ✅ | FR тести в tasks (Phase 2+, кожна story має test task) |
 
 Violations: none.
 

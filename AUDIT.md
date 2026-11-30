@@ -34,15 +34,15 @@
 
 ## Перевірка
 
-- `astro check` — 0 errors, `npm test` — 28/28, `npm run build` — success.
+- `astro check` — 0 errors, `npm test` — 48/48, `npm run build` — success.
 - `self-audit.mjs` через живий HTTP — SELF-AUDIT OK.
 - Браузер: hero/nav не перекриваються, canvas 765×920 малюється, індикатор навігації
   на активному пункті, усі сторінки без горизонтального переповнення, 0 негідрованих
   острівців. Перемикання теми: `#ffffff ↔ #0a0a0a`, збереження в localStorage.
-- Мобільний 375px: шапка x=18, width=338, toggle 40×40, CTA 46px, рядки подій 146px,
+- Мобільний 375px: шапка x=18, width=338, toggle 44×44, CTA 46px, рядки подій 146px,
   `scrollWidth === innerWidth === 375`.
 - Коментар через UI реально створюється і з'являється після reload.
-- Cloudflared GET 200, POST 303.
+- Продові маршрути через Workers: GET 200, POST 303 при валідному Origin і 400 при чужому.
 
 ## Виправлення за відгуком викладача
 
@@ -92,7 +92,7 @@ Node/SQLite-версію збережено в коміті `4fe2a9c` і тез�
 - `ModerationActions` зберігає рішення без FK до коментарів (слід лишається після видалення);
 - модератор (`MODERATOR_EMAILS`) бачить `/moderation` і може відхилити скаргу або видалити коментар;
 - автор події як і раніше видаляє коментар, але з прапорцем скарги рішення фіксується;
-- `npm test` 32/32, `astro check` 0 errors, `npm run build` OK, `self-audit.mjs` OK;
+- `npm test` 48/48, `astro check` 0 errors, `npm run build` OK, `self-audit.mjs` OK;
 - живі перевірки: Moderation GET 200 для модератора / 403 для іншого; dismiss і delete → 303, comment зникає, action пишеться.
 
 ## Ревізія 2026-11-26
@@ -109,6 +109,7 @@ Node/SQLite-версію збережено в коміті `4fe2a9c` і тез�
 - Тести ізольовані через `tests/setup-env.mjs` (`DATABASE_PATH=:memory:`), прибрано умовні assert-и й зайві `await` на синхронній перевірці модератора; додано 4 регрес-тести з безпеки (48/48).
 - CI: прибрано застарілий branch trigger; deploy запускається тільки після успішного CI + перевіряє наявність `SESSION_SECRET`; `perf-check.sh` падає на не-2xx.
 - README: актуальні лічильники тестів, реальний ліміт обкладинки 1.5 МБ без WebP, оновлений опис CI/CD.
+- Усі `.md` звірено з кодом: 48/48 тестів у PLAN/specs/AUDIT, прибрано китайські вкраплення, паролі демо-акаунтів із quickstart, застарілі branch trigger/self-audit команди, дубльований рядок у constitution.
 
 Відкладено (потребує рішення): роль модератора досі виводиться з email, який користувач вводить сам, — без верифікації пошти це можна підмінити; потрібна явна роль у D1. Також не чіпався perf-борг: `getEvent` тягне `cover_blob`, middleware робить 2 D1-запити навіть для обкладинок, у кількох API лишився `PRAGMA table_info`.
 
