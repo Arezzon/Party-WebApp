@@ -4,6 +4,12 @@
 
 Стек: **Astro 7 (SSR на Cloudflare Workers через `@astrojs/cloudflare`) + React 19 + Tailwind 4 + shadcn/ui + React Bits** (registry `@reactbits`). Дані — D1 (SQLite сумісний), обкладинки — BLOB у D1.
 
+## Архітектура
+
+![Архітектура сервісу «Тусовка»](docs/architecture.svg)
+
+Діаграма згенерована з [`docs/architecture.mmd`](docs/architecture.mmd) бібліотекою [`beautiful-mermaid`](https://github.com/lukilabs/beautiful-mermaid); щоб оновити після змін структури, запусти `npm run docs:architecture`.
+
 ## Запуск
 
 Потрібен **Node ≥ 22.23.4** (Astro 7). Якщо системний Node старіший — додай до PATH новіший, напр. `export PATH=/data/home/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH`.
@@ -64,9 +70,10 @@ cache-buster, бо інакше Cloudflare віддає стару закешо�
 ## Команди
 
 ```bash
-npm test          # 48 автотестів (node:test)
-npx astro check   # перевірка типів; має бути 0 errors
-npm run build     # продакшен-білд
+npm test                    # 48 автотестів (node:test)
+npx astro check             # перевірка типів; має бути 0 errors
+npm run build               # продакшен-білд
+npm run docs:architecture   # перегенерувати архітектурну діаграму
 bash scripts/perf-check.sh  # заміри часу відповіді продових маршрутів
 ```
 

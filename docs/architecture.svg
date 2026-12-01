@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 957.7681666666663 798.0000000000001" style="--bg:#0a0a0a;--fg:#fafafa;--line:#52525b;--accent:#3b82f6;--muted:#a3a3a3;--surface:#171717;--border:#262626;background:#0a0a0a">
+  <title id="tusivka-architecture-title">Архітектура «Тусовки»</title>
+  <desc id="tusivka-architecture-desc">Браузер звертається до Astro SSR на Cloudflare Workers; middleware перевіряє Origin, сесію та rate-limit; сторінки й REST API використовують доменну логіку src/lib, яка через async D1-фасад читає й пише Cloudflare D1.</desc>
+  <rect width="100%" height="100%" fill="#0a0a0a" />
+
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="#3b82f6" stroke="#3b82f6" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="#3b82f6" stroke="#3b82f6" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="CF" data-label="Cloudflare Workers · Astro 7 SSR">
+  <rect x="104.406" y="208.1" width="663.9263333333331" height="419.20000000000005" rx="0" ry="0" fill="#0a0a0a" stroke="#262626" stroke-width="1" />
+  <rect x="104.406" y="208.1" width="663.9263333333331" height="28" rx="0" ry="0" fill="#161616" stroke="#262626" stroke-width="1" />
+  <text x="116.406" y="222.1" font-size="12" font-weight="600" fill="#a3a3a3" dy="4.199999999999999">Cloudflare Workers · Astro 7 SSR</text>
+</g>
+<polyline class="edge" data-from="MIG" data-to="D1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="849.540833333333,622.3 849.540833333333,651.8 811.4271666666665,651.8 811.4271666666665,681.3000000000001" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CI" data-to="CF" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="деплой" points="525.0071666666665,85.80000000000001 525.0071666666665,208.1" fill="none" stroke="#52525b" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="MW" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="HTTPS" points="321.67716666666666,85.80000000000001 321.6771666666666,190.1 434.4555833333332,190.1 434.4555833333332,252.1" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DBF" data-to="D1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="685.4153333333333,622.3 685.4153333333333,651.8 811.4271666666665,651.8 811.4271666666665,681.3000000000001" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SSR" data-to="AS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="257.10474999999997,407.7 257.10474999999997,431.70000000000005 120.40599999999999,431.70000000000005 120.40599999999999,681.3000000000001" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TEST" data-to="DBF" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="747.1346666666664,154.1 747.1346666666664,521.5 707.7209999999998,521.5 707.7209999999998,568.5" fill="none" stroke="#52525b" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MW" data-to="SSR" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="434.45558333333327,305.9 434.45558333333327,329.9 257.10474999999997,329.9 257.10474999999997,353.9" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MW" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="434.45558333333327,305.9 434.45558333333327,329.9 603.5276666666666,329.9 603.5276666666666,353.9" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SSR" data-to="UI" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="257.10474999999997,407.7 257.10474999999997,431.70000000000005 265.38349999999997,431.70000000000005 265.38349999999997,455.70000000000005" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SSR" data-to="CORE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="257.10474999999997,407.7 257.10474999999997,431.70000000000005 559.4859999999999,431.70000000000005 559.4859999999999,455.70000000000005" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="CORE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="603.5276666666666,407.70000000000005 603.5276666666666,455.70000000000005" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CORE" data-to="DBF" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="559.4859999999999,509.5 559.4859999999999,521.5 663.1096666666665,521.5 663.1096666666665,568.5" fill="none" stroke="#52525b" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="CI" data-to="CF" data-label="деплой">
+  <rect x="498.00716666666665" y="128.8" width="53.29" height="30.3" rx="2" ry="2" fill="#0a0a0a" stroke="#272727" stroke-width="1" />
+  <text x="524.6521666666666" y="143.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="#a3a3a3" dy="3.8499999999999996">деплой</text>
+</g>
+<g class="edge-label" data-from="B" data-to="MW" data-label="HTTPS">
+  <rect x="294.6771666666666" y="128.8" width="53.29" height="30.3" rx="2" ry="2" fill="#0a0a0a" stroke="#272727" stroke-width="1" />
+  <text x="321.3221666666666" y="143.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="#a3a3a3" dy="3.8499999999999996">HTTPS</text>
+</g>
+<g class="node" data-id="B" data-label="Браузер
+HTML · Astro · React 19" data-shape="rectangle">
+  <rect x="230.30716666666666" y="32" width="182.73999999999995" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="321.6771666666666" y="58.900000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="321.6771666666666" dy="-3.9000000000000012">Браузер</tspan><tspan x="321.6771666666666" dy="16.900000000000002">HTML · Astro · React 19</tspan></text>
+</g>
+<g class="node" data-id="D1" data-label="Cloudflare D1
+Users · Events · RSVP
+Comments · Reports · Sessions" data-shape="cylinder">
+  <rect x="697.0861666666665" y="688.3000000000001" width="228.68199999999996" height="70.7" fill="#171717" stroke="none" />
+  <line x1="697.0861666666665" y1="688.3000000000001" x2="697.0861666666665" y2="759.0000000000001" stroke="#262626" stroke-width="0.75" />
+  <line x1="925.7681666666665" y1="688.3000000000001" x2="925.7681666666665" y2="759.0000000000001" stroke="#262626" stroke-width="0.75" />
+  <ellipse cx="811.4271666666665" cy="759.0000000000001" rx="114.34099999999998" ry="7" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <ellipse cx="811.4271666666665" cy="688.3000000000001" rx="114.34099999999998" ry="7" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="811.4271666666665" y="723.6500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="811.4271666666665" dy="-12.350000000000001">Cloudflare D1</tspan><tspan x="811.4271666666665" dy="16.900000000000002">Users · Events · RSVP</tspan><tspan x="811.4271666666665" dy="16.900000000000002">Comments · Reports · Sessions</tspan></text>
+</g>
+<g class="node" data-id="AS" data-label="Worker Assets
+dist/ · статичні файли" data-shape="rectangle">
+  <rect x="32" y="681.3000000000001" width="176.81199999999998" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="120.40599999999999" y="708.2" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="120.40599999999999" dy="-3.9000000000000012">Worker Assets</tspan><tspan x="120.40599999999999" dy="16.900000000000002">dist/ · статичні файли</tspan></text>
+</g>
+<g class="node" data-id="MIG" data-label="migrations/
+0001–0003" data-shape="rectangle">
+  <rect x="796.332333333333" y="568.5" width="106.417" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="849.540833333333" y="595.4" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="849.540833333333" dy="-3.9000000000000012">migrations/</tspan><tspan x="849.540833333333" dy="16.900000000000002">0001–0003</tspan></text>
+</g>
+<g class="node" data-id="CI" data-label="GitHub Actions
+CI · CodeQL · Deploy" data-shape="rectangle">
+  <rect x="441.0471666666666" y="32" width="167.92" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="525.0071666666666" y="58.900000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="525.0071666666666" dy="-3.9000000000000012">GitHub Actions</tspan><tspan x="525.0071666666666" dy="16.900000000000002">CI · CodeQL · Deploy</tspan></text>
+</g>
+<g class="node" data-id="TEST" data-label="tests/ · node:test
+48 тестів · SQLite у Node" data-shape="rectangle">
+  <rect x="647.9841666666664" y="100.29999999999998" width="198.301" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="747.1346666666664" y="127.19999999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="747.1346666666664" dy="-3.9000000000000012">tests/ · node:test</tspan><tspan x="747.1346666666664" dy="16.900000000000002">48 тестів · SQLite у Node</tspan></text>
+</g>
+<g class="node" data-id="MW" data-label="middleware.ts
+Origin · сесія · rate-limit · CSP" data-shape="rectangle">
+  <rect x="321.9670833333333" y="252.1" width="224.97699999999995" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="434.45558333333327" y="279" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="434.45558333333327" dy="-3.9000000000000012">middleware.ts</tspan><tspan x="434.45558333333327" dy="16.900000000000002">Origin · сесія · rate-limit · CSP</tspan></text>
+</g>
+<g class="node" data-id="SSR" data-label="src/pages
+SSR-сторінки · приватні інвайти" data-shape="rectangle">
+  <rect x="128.68474999999995" y="353.9" width="256.84000000000003" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="257.10474999999997" y="380.79999999999995" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="257.10474999999997" dy="-3.9000000000000012">src/pages</tspan><tspan x="257.10474999999997" dy="16.900000000000002">SSR-сторінки · приватні інвайти</tspan></text>
+</g>
+<g class="node" data-id="API" data-label="src/pages/api
+REST · RSVP · коментарі · профіль" data-shape="rectangle">
+  <rect x="469.9206666666666" y="353.9" width="267.21399999999994" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="603.5276666666666" y="380.79999999999995" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="603.5276666666666" dy="-3.9000000000000012">src/pages/api</tspan><tspan x="603.5276666666666" dy="16.900000000000002">REST · RSVP · коментарі · профіль</tspan></text>
+</g>
+<g class="node" data-id="UI" data-label="src/components
+Astro UI · React-острівці · React Bits" data-shape="rectangle">
+  <rect x="131.406" y="455.70000000000005" width="267.9549999999999" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="265.38349999999997" y="482.6" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="265.38349999999997" dy="-3.9000000000000012">src/components</tspan><tspan x="265.38349999999997" dy="16.900000000000002">Astro UI · React-острівці · React Bits</tspan></text>
+</g>
+<g class="node" data-id="CORE" data-label="src/lib
+auth · events · moderation · validation" data-shape="rectangle">
+  <rect x="427.36099999999993" y="455.70000000000005" width="264.24999999999994" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="559.4859999999999" y="482.6" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="559.4859999999999" dy="-3.9000000000000012">src/lib</tspan><tspan x="559.4859999999999" dy="16.900000000000002">auth · events · moderation · validation</tspan></text>
+</g>
+<g class="node" data-id="DBF" data-label="db.ts
+async D1-фасад" data-shape="rectangle">
+  <rect x="618.4983333333332" y="568.5" width="133.834" height="53.800000000000004" rx="0" ry="0" fill="#171717" stroke="#262626" stroke-width="0.75" />
+  <text x="685.4153333333333" y="595.4" text-anchor="middle" font-size="13" font-weight="500" fill="#fafafa"><tspan x="685.4153333333333" dy="-3.9000000000000012">db.ts</tspan><tspan x="685.4153333333333" dy="16.900000000000002">async D1-фасад</tspan></text>
+</g>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+</style></svg>

@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --import ./tests/setup-env.mjs --import tsx --test tests/*.test.ts"
+    "test": "node --import ./tests/setup-env.mjs --import tsx --test tests/*.test.ts",
+    "docs:architecture": "node scripts/render-architecture.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
@@ -43,6 +44,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "beautiful-mermaid": "^1.1.3",
     "typescript": "^6.0.3",
     "wrangler": "^4.168.0"
   }
