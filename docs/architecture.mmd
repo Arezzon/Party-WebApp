@@ -1,0 +1,30 @@
+graph TD
+  B["Браузер\nHTML · Astro · React 19"]
+
+  subgraph CF["Cloudflare Workers · Astro 7 SSR"]
+    MW["middleware.ts\nOrigin · сесія · rate-limit · CSP"]
+    SSR["src/pages\nSSR-сторінки · приватні інвайти"]
+    API["src/pages/api\nREST · RSVP · коментарі · профіль"]
+    UI["src/components\nAstro UI · React-острівці · React Bits"]
+    CORE["src/lib\nauth · events · moderation · validation"]
+    DBF["db.ts\nasync D1-фасад"]
+    MW --> SSR
+    MW --> API
+    SSR --> UI
+    SSR --> CORE
+    API --> CORE
+    CORE --> DBF
+  end
+
+  D1[("Cloudflare D1\nUsers · Events · RSVP\nComments · Reports · Sessions")]
+  AS["Worker Assets\ndist/ · статичні файли"]
+  MIG["migrations/\n0001–0003"]
+  CI["GitHub Actions\nCI · CodeQL · Deploy"]
+  TEST["tests/ · node:test\n48 тестів · SQLite у Node"]
+
+  B -->|HTTPS| MW
+  DBF --> D1
+  MIG --> D1
+  SSR --> AS
+  CI -.->|деплой| CF
+  TEST -.-> DBF
