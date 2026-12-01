@@ -99,6 +99,21 @@ const nodes = (svg.match(/class="node"/g) ?? []).length;
 const edges = (svg.match(/class="edge"/g) ?? []).length;
 console.log(`docs/architecture.svg — viewBox ${viewBox}, ${nodes} nodes, ${edges} edges, ${svg.length} bytes`);
 
-if (process.argv.includes('--ascii')) {
-  console.log(`\n${renderMermaidASCII(source, { useAscii: false, colorMode: 'none' })}`);
+// ASCII output handled separately so the SVG file stays the primary artefact.
+const asciiOptions = {
+  useAscii: true,
+  colorMode: 'none',
+  padding: 18,
+  nodeSpacing: 14,
+  layerSpacing: 26
+};
+
+if (process.argv.includes('--ascii-file')) {
+  const idx = process.argv.indexOf('--ascii-file');
+  const outPath = process.argv[idx + 1];
+  if (!outPath) throw new Error('--ascii-file requires a path');
+  writeFileSync(outPath, renderMermaidASCII(source, asciiOptions), 'utf8');
+  console.log(`ASCII diagram written to ${outPath}`);
+} else if (process.argv.includes('--ascii')) {
+  console.log(`\n${renderMermaidASCII(source, asciiOptions)}`);
 }

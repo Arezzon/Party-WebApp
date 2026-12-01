@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --import ./tests/setup-env.mjs --import tsx --test tests/*.test.ts",
-    "docs:architecture": "node scripts/render-architecture.mjs"
+    "docs:architecture": "node scripts/render-architecture.mjs",
+    "docs:ascii": "node scripts/render-architecture.mjs --ascii-file docs/architecture.ascii.txt"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
